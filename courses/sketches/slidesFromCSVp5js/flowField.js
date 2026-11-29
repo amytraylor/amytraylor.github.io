@@ -1,7 +1,7 @@
 // Example background sketch (after perlinRect.js in p5.slides).
 // Written in p5 "instance mode" so it can run behind a slide.
 // Put its name in the csv "sketch" column to use it.
-// deck.textColor / window size are available if you want to match the slide.
+// width and height here are the slide canvas's, so the sketch matches the slide.
 const flowField = (sketch) => {
   const cell = 20;
   const numParts = 600;
@@ -9,7 +9,7 @@ const flowField = (sketch) => {
   let time = 0;
 
   sketch.setup = function () {
-    sketch.createCanvas(sketch.windowWidth, sketch.windowHeight);
+    sketch.createCanvas(width, height);
     sketch.pixelDensity(1);
     sketch.clear();
     for (let i = 0; i < numParts; i++) {
