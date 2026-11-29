@@ -34,13 +34,6 @@ Polynomials-Still and Dancing
 [Parametric Curve Explorer with One Flipped Sign](./WhatDoesItDo_ParametricCurveExplorer_FlippedSign)
 
 
-##### The presentation below can be used as template code to create your own slide deck from a csv file
+#### The presentation below can be used as template code to create your own slide deck from a csv file
 [Dissertation Analysis](./slidesFromCSVp5js)
 
-
-  <div class="sketch-list">
-  <a href="Form/">
-    <strong>Working with Form</strong><br>
-    <small>Using form to map diffractions</small><br>
-  </a>
-</div> -->
