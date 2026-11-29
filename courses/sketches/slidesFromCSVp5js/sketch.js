@@ -7,7 +7,9 @@ const CSV_FILE = "slides.csv";
 let deck;
 
 function setup() {
-  createCanvas(windowWidth, windowHeight);
+  let canvas = createCanvas(windowWidth, windowHeight);
+  canvas.parent('canvas-container');
+  //createCanvas(windowWidth, windowHeight);
 
   deck = new p5.SlideDeck();
 
