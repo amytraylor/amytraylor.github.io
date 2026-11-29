@@ -32,6 +32,11 @@ p5.SlideDeck = function () {
   this.textColor = "white"; // set per slide to contrast with the background
   this.showSlideNumber = true;
 
+  // id of the page element that holds the canvas. Leave as null when the
+  // deck fills the whole window; set it when the deck is embedded in a page,
+  // so backgrounds and sketches stay inside that element.
+  this.container = null;
+
   // DEFAULT TEXT SIZES, as a fraction of the canvas height
   this.defaultSizes = {
     heading: 0.13,
@@ -48,6 +53,12 @@ p5.SlideDeck = function () {
   this.active = null; // running background sketch
   this.layouts = {}; // cache of measured slides
   this.needsSketch = true;
+  this.backgroundHex = "#000000";
+};
+
+// the element that gets the slide background and holds the sketches
+p5.SlideDeck.prototype.stage = function () {
+  return (this.container && document.getElementById(this.container)) || document.body;
 };
 
 // ---------------------------------------------------------------------------
@@ -245,7 +256,8 @@ p5.SlideDeck.prototype.play = function () {
   textFont(this.font);
 
   if (this.slides.length === 0) {
-    document.body.style.background = "black";
+    this.backgroundHex = "#000000";
+    this.stage().style.background = this.backgroundHex;
     fill(255);
     textStyle(NORMAL);
     textAlign(CENTER, CENTER);
@@ -260,7 +272,8 @@ p5.SlideDeck.prototype.play = function () {
   const bg = color(slide.background || this.defaultBackground);
   const luminance = 0.299 * red(bg) + 0.587 * green(bg) + 0.114 * blue(bg);
   this.textColor = luminance > 140 ? "black" : "white";
-  document.body.style.background = bg.toString("#rrggbb");
+  this.backgroundHex = bg.toString("#rrggbb");
+  this.stage().style.background = this.backgroundHex;
 
   if (this.needsSketch) this.startSketch(slide);
 
@@ -307,7 +320,28 @@ p5.SlideDeck.prototype.startSketch = function (slide) {
     console.warn('No sketch called "' + slide.sketch + '" has been added to the deck.');
     return;
   }
-  this.active = new p5(this.sketches[slide.sketch], "sketchLayer");
+  const parent = this.container || "sketchLayer";
+  this.active = new p5(this.sketches[slide.sketch], document.getElementById(parent) ? parent : undefined);
+};
+
+// save the slide as a png: background + sketch + text flattened together
+// (saveCanvas() alone would save the text on a transparent background)
+p5.SlideDeck.prototype.saveImage = function (name) {
+  const main = drawingContext.canvas;
+  const out = document.createElement("canvas");
+  out.width = main.width;
+  out.height = main.height;
+  const ctx = out.getContext("2d");
+  ctx.fillStyle = this.backgroundHex;
+  ctx.fillRect(0, 0, out.width, out.height);
+  if (this.active && this.active.canvas) {
+    ctx.drawImage(this.active.canvas, 0, 0, out.width, out.height);
+  }
+  ctx.drawImage(main, 0, 0);
+  const link = document.createElement("a");
+  link.download = (name || "slide") + "-" + (this.current + 1) + ".png";
+  link.href = out.toDataURL("image/png");
+  link.click();
 };
 
 // ---------------------------------------------------------------------------
