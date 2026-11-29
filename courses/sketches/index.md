@@ -33,13 +33,10 @@ Polynomials-Still and Dancing
 
 [Parametric Curve Explorer with One Flipped Sign](./WhatDoesItDo_ParametricCurveExplorer_FlippedSign)
 
-<!--
-<div class="sketch-list">
-  <a href="Sound/">
-    <strong>Working with Sound</strong><br>
-    <small>Using sound to map diffraction</small><br>
-  </a>
-  </div>
+
+##### The presentation below can be used as template code to create your own slide deck from a csv file
+[Dissertation Analysis](./slidesFromCSVp5js)
+
 
   <div class="sketch-list">
   <a href="Form/">
