@@ -1,0 +1,153 @@
+﻿slide,type,text,size,background,sketch,source,developed_in,note
+1,heading,Dissertation Analysis,,,,,,
+1,subheading,LLSS 650 Fall 2026,,,,,,
+1,subheading,Amy Traylor,,,,,,
+1,heading,Dissertation Analyzed:,,,,,,
+1,subheading,Remi (Melanie) Yergeau,,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=1,,
+1,subheading,"Disabling Composition: Toward a 21st-century, Synaesthetic Theory of Writing",,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=1,,
+1,subheading,Doctor of Philosophy,,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=1,,
+1,subheading,Graduate Program in English,,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=1,,
+1,subheading,The Ohio State University,,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=1,,
+2,heading,The Task,,,,,,
+2,,"Their ""dissertation examines the ways in which composition pedagogies have, both in theory and in practice, systematically worked to exclude individuals with disabilities.""",large,,,,,
+3,heading,The Problem,,,,,,
+3,,"""The critical work of considering what it means to compose, and what it means to compose multimodally, has scarcely been considered within a disability studies framework. """,large,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_2.html,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/axiology_6.html,
+4,subheading,The Problem,small,,,,,running header
+4,,"""Persisting in composition studies is the ideological belief that traditional writing and intelligence are somehow inherently linked, that traditional literacy is central to defining one’s intellectual worth.""",large,,,,,
+5,subheading,The Problem,small,,,,,running header
+5,,"""This privileging of composing as print-based ... masks the notion that writing is simply one among many systems of making and conveying meaning, that among our readers are those who cannot always access the messages delivered within print-based texts.""",large,,,,,
+6,subheading,The Problem,small,,,,,running header
+6,,"""We’ve constrained literacy and intellectual thought to a particularized “domain of symbols” (see Schuler, 2003)—to particularized modes, modalities, media, genres, discourses, rhetorics, literacies, and so forth. And in doing this constraining, we exclude.""",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/axiology_3.html,,
+7,heading,The Proposition,,,,,,
+7,,"""I suggest that we disable composition studies—what we think we know about composers, composing, and composition(s)""",xl,,,,,
+8,heading,The Guiding Questions,,,,,,
+8,bullet list,"How and why is it that, as a field, we have come to privilege writing to the extent that we do, as the primary vehicle for intellectual thought, ability, and exchange?",large,,,,,
+8,bullet list,What’s at stake in/with writing?,large,,,,,
+8,bullet list,What’s at stake in/with composition studies? With/in multimodal composition?,large,,,,,
+9,heading,Context,,,,,,
+9,bullet list,"""Borne out of activism in the 1960s, disability studies, generally speaking, is concerned with a social model of disability, where societal barriers and discrimination are more disabling than any so-called disability or form of bodily difference (Linton, 1998; Robertson and Ne’eman, 2008).""",,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_2.html,https://amytraylor.github.io/yergeau-disabling-composition/node4/pages/nd/ds.html,Full quote:
+9,bullet list,"A social approach toward disability has much in common with cultural studies and other theories of diversity (Powell, 1999).",,,,,,
+9,bullet list,"Comparisons have been made between the civil rights movement and the activities of the Deaf community, and parallels have been drawn between gay pride and autistic self-advocacy movements (see Robertson and Ne’eman; Autism Hub).""",,,,,,
+10,heading,Positionality,,,,,,
+10,,"Authorial disclosure moment:
+
+I’m autistic. And in addition to being autistic, I’m hyperlexic. The latter is a disability that, when I attempt to describe it, causes some people [normally normal academics] to wonder why this hyperlexia thing is actually a disability. My early foray into reading -- at 18 months old, self-taught -- is attributed to being hyperlexic. But so too is my late foray into toileting -- five years old -- attributed to being hyperlexic.",,,,,,
+11,subheading,Positionality,small,,,,,running header
+11,,"Moreover, my hyperlexic symptoms and my autistic symptoms have great overlap, such that it’s hard to tell which one “causes” what, exactly: I take things quite literally quite frequently; I can parrot what someone else has said verbatim, even long strings of information, but without understanding what has just been said to me;",large,,,,,
+12,subheading,Positionality,small,,,,,running header
+12,,"I may seem as though I comprehend words -- oral words, written words, nonverbal words -- when, in fact, I do not; I’m so prone to intense focus that I sometimes fail to interpret my body’s signals, such as those that govern eating, sleeping, and the bathroom. Also: I obsess over minutiae and suck at writing transition statements, much to the chagrin of my professors.",large,,,,,
+13,subheading,Positionality,small,,,,,running header
+13,,"These traits (or symptoms) have, during my forays into normalized conceptions of literacy, at times marked me as disabled, as subpar.",large,,,,,
+14,heading,Why Yergeau's Work is Relevant to my Research,,,,,,
+14,,"My thesis: Maximalist Assemblage through art practice as research: transdisciplinary, interactive, real-time transmedia.",large,,,,,
+15,subheading,Why Yergeau's Work is Relevant to my Research,small,,,,,running header
+15,bullet list heading,Yergeau's dissertation (and their work more broadly) matters because:,large,,,,,
+15,bullet list,"We share the argument against the primacy of linear text as the only legitimate means of academic/intellectual expression, so argument structure is part of the argument",large,,,,,
+15,bullet list,Autism Activism,large,,,,,your note
+16,heading,Structure,,,,,,
+16,,"Five hyperlinked nodes plus an interchapter, text, image, video, all built in HTML, CSS, and Flash",xl,,,,,
+17,heading,"Yeargeau's Critique, Affirmation, Proposition",,,,,,
+18,heading,Critique,,,,,,
+19,subheading,Node 1: Introduction,,,,,,
+19,,"""writing is itself the best heuristic for carrying out the intellectual work involved in writing; and...oral, visual, or kinesthetic approaches to generating, organizing, or revising texts are acceptable for 'basic' writers but not 'serious' intellectual pathways for 'real' writers"" (Dunn 3).",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_3.html,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/axiology_6.html,
+20,subheading,Node 1: Introduction,small,,,,,running header
+20,,"Dunn names ""linguistocentrism"" -- privileging writing/speech as meaning-making, the verbal as intrinsic to rational thought (p.3) -- and the ""primacy of language"" (p.17). Her ""print-loving pedagogies"" (p.1) = axiology at work: the field loves, values, and measures intellect by print. Yergeau's riffs: print as measuring stick, printomania, printophilia.",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_4.html,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/axiology_6.html,"Full quote: ackles a critical problem in composition studies: ""linguistocentrism,"" the privileging of writing and speech as forms of meaning-making, the assumption that the verbal is intrinsic to rational thought (p. 3). Dunn also attempts to dismantle what she terms the “primacy of language”: how we come to promulgate language as only the domain of the verbal/alphabetic—that is, speaking and writing (and indeed, even a certain kind of speaking and writing) (p. 17).
+
+Dunn's conception of “print-loving pedagogies” (p. 1), I believe, is a demonstration of axiology at work, of the ways in which compositions / composition studies / compositionists love print, value print, ogle print, measure intellectualism and humanity and self-worth with print. I’m also tempted to coin catchphrases such as print as measuring stick or print as intellectual barometer or printomania or printophilia. The dirtier sounding the better, really."
+21,subheading,Node 2: Synaesthesia as Heuristic and Pathology,,,,,,
+21,,"Neuroscience frames synaesthesia as pathology; Kress treats ""heuristic"" synaesthesia as separate from ""severe"" disability-synaesthesia and akin to multimodality. Yergeau: these disability-distancing, normative framings push disability outside multimodal composition -- a ""rhetoric of shininess"" (inclusive in theory, exclusionary in practice). Move: (re)disable synaesthesia, reclaim its pathological meaning.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_6.html,https://amytraylor.github.io/yergeau-disabling-composition/node2/pages/semiotics.html,"Full quote: I begin Node 2 (Synaesthesia as Heuristic) by examining neuroscientific literature on synaesthesia, which largely emphasizes pathology, involuntary cross-modal experiences, and brain abnormalities. From there I segue into Gunther Kress’s claim that heuristic synaesthesia is not to be conflated with disability-related synaesthesia, which represents a “severe pathology” to be avoided. I also maintain that Kress’s understanding of synaesthesia seems analogous to multimodality. In particular, I posit that these disability-distancing representations of synaesthetic composing—and the privileging of making cross-sensory meaning in normative ways—unfortunately renders disability as a project outside the scope of multimodal composition.  I argue that this re-presentation of synaesthesia, though a well-meaning move toward transformative access, invokes what I call the rhetoric of shininess—a concept that sounds wonderfully robust and inclusive in theory, but is often empty and exclusionary in practice. In order to avoid shiny, happy rhetoric, and in order to center disability, I posit that we (re)disable synaesthesia and reclaim its pathological meanings."
+22,subheading,"Node 3: Audience, Usability, and Accessibility",,,,,,
+22,,"Because of an incipient ableist conception of audience, digital media and technical communication scholars continue to create divides between usability and accessibility.",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_6.html,https://amytraylor.github.io/yergeau-disabling-composition/node2/pages/semiotics.html,
+23,subheading,"Node 3: Audience, Usability, and Accessibility",small,,,,,running header
+23,bullet list heading,(Digital media as assistive) versus (digital media as accessible or inclusive),,,,,,
+23,bullet list,"DM assistive, depending on the context, can imply that the writer is somehow lacking and is in need of a technological tool to make up for this lack",,,,,,
+23,bullet list,"DM as accessible or inclusive moves toward recognizing disabled (and in these contexts, digital) composing as a valid and valued form of intellectual communication and exchange (Duffelmeyer, 2002; Dunn & Lindblom, 2003; Miles et al., 2003).",,,,,,
+24,subheading,"Node 3: Audience, Usability, and Accessibility",small,,,,,running header
+24,bullet list heading,"Questions on audience, usability, and accessibility",large,,,,,
+24,bullet list,"When designing documents, what are our best practices?",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/audience.html,https://amytraylor.github.io/yergeau-disabling-composition/node3/usability/retro.html,
+24,bullet list,"In what ways do we conceptually separate usability from accessibility, and for what reasons, for what (a)rhetorical purposes?",large,,,,,
+24,bullet list,"What ideological baggage do we import into our conversations concerning, into our very understandings of, usability and accessibility?",large,,,,,
+25,heading,Affirmation,,,,,,
+25,subheading,Node 4: Autism 2.0,,,,,,
+25,,"Yergeau begins Node 4 by questioning the pervasive idea that autistic individuals supposedly lack what has been termed theory of mind (ToM), or the ability to imagine the mental states of others.",,,,,,
+25,,"Teacher-scholars then interpret ToM as pathological lack of audience awareness, assuming that autistic writers are egocentric because they cannot connect with a neurologically typical audience.",,,,,,
+25,,"Yergeau questions how audience as a construct has been normalized and how that construct comes to exclude those with disabilities, or, in this case, those with autism.",,,,,,
+26,subheading,Node 4: Autism 2.0,small,,,,,running header
+26,,"""In emphasizing disabling as a rhetorical move, [they] purposefully subvert scholarly discourse surrounding autism and composing, which largely represents autistic people as unempathetic, audience unaware, and pathologically arhetorical. Instead, I suggest that our conceptions of audience are normalized to such an extent that autistic people are rarely considered to be audience members themselves.""",,,,,,
+27,subheading,Node 4: Autism 2.0,small,,,,,running header
+27,,"In this node, Yergeau explores the ways in which autistic individuals have used online spaces to build a thriving autistic culture based on multimodal literacies.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/audience.html,https://amytraylor.github.io/yergeau-disabling-composition/node3/accessibility/natural.html,
+27,,"They argue that these communities have much to teach compositionists about learning, writing, difference, and ways of coming to know the world.",,,,,,
+27,,"Using the disabled (or synaesthetic) theory of composition as well as the disabled reclamation of audience (developed in previous chapters), they analyze three literacy narratives of autistic writers, all of whom share experiences about composing, advocating, and learning.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_6.html,https://amytraylor.github.io/yergeau-disabling-composition/node4/pages/nd/autie.html,
+28,subheading,Node 4: Autism 2.0,small,,,,,running header
+28,bullet list heading,Their approach toward this essay exchange is three-pronged in its efforts to disable pedagogically ableist conceptions of autistic people:,large,,,,,
+28,bullet,"one that combines critical discourse analysis,",large,,,,,
+28,bullet,"genre analysis,",large,,,,,
+28,bullet,and rhetorical analysis,large,,,,,
+28,bullet,"in consideration of the spectrum metaphor and disability hierarchy, “ideal” audience, and autistic representation.",large,,,,,
+29,subheading,Node 4: Autism 2.0,small,,,,,running header
+29,bullet list heading,The video introducing Node 4 (from Node 1) also includes an affirmation:,large,,,,,
+29,bullet,Autism is a rhetoric,large,,,,,
+29,bullet,Autism is a valid discourse,large,,,,,
+29,bullet,Autism is a valid way of being,large,,,,,
+29,bullet,Autism is a way of coming to know the world,large,,,,,
+29,bullet,Autistic culture is real,large,,,,,
+29,bullet,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/autistry.html,large,,,,,
+30,heading,Node 5: Best Practices,,,,,,
+30,,"In the final node, I revisit the concept of “best practices,” and how such a concept applies (or doesn’t) when we disable composition. Here I emphasize the importance of accessibility to composition studies, of the ways in which our choices—at conferences, in our syllabi, in our scholarly work—reflect who it is we value as audience members. Additionally, I also provide pragmatic (though not prescriptive) suggestions that work toward universal design, suggestions that compositionists might consider in both their work as teachers and as scholars.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_6.html,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/classroom.html,
+31,subheading,Node 5: Propositions & Suggestions,,,,,,
+31,bullet list heading,For practice / the classroom:,large,,,,,GAP FILL (Claude)
+31,bullet list,"Apply UD’s 7 principles, esp. equitable use + flexibility, to syllabi, assignments, computer-classroom arrangements. (Node 5, ""classroom"")",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/classroom.html,,GAP FILL (Claude)
+31,bullet list,"Treat captioning as a rhetorical process, not charity (Zdenek, 2009). (Node 5, ""scholarly activism"")",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/schol.html,,GAP FILL (Claude)
+31,bullet list,"Design flexibly: ""build things that can be unbuilt""; avoid separate-but-equal accommodations. (Node 5, ""scholarly activism"")",large,,,,,GAP FILL (Claude)
+32,subheading,Node 5: Propositions & Suggestions (cont.),,,,,,
+32,bullet list heading,For the profession / scholarship:,large,,,,,GAP FILL (Claude)
+32,bullet list,"Accessible conferences & journals: ""kairotic space"" (Price); CDICC and the Disability Studies SIG at 4Cs as models. (Node 5, ""profession"", only a stub in this edition)",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/prof.html,,GAP FILL (Claude)
+32,bullet list,"Shift from a rehabilitative ""how do we help them"" stance to co-production + self-advocacy: ""nothing about us without us."" (Node 5, ""rehab"")",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/rehab.html,,GAP FILL (Claude)
+33,subheading,Node 5: Propositions & Suggestions (cont.),,,,,,
+33,bullet list heading,For the field / theory:,large,,,,,GAP FILL (Claude)
+33,bullet list,Reconceive the rhetorical triangle and composing itself through disability.,large,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=3,,GAP FILL (Claude)
+33,bullet list,"Pursue Kress’s ""new theory of semiosis""; re-envision composition studies by centering disabled bodyminds.",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node2/pages/semiotics.html,,GAP FILL (Claude)
+34,subheading,Node 5: The Author’s Stated Tensions,,,,,,
+34,bullet list,"Inevitable incompleteness / inaccessibility: ""this dissertation falls into traps. This dissertation is inaccessible to someone somewhere."" (Node 5, ""beginnings"")",,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/index.html,,GAP FILL (Claude)
+34,bullet list,"Single-axis analysis: ""I’ve failed to consider other markers of difference (race, class, gender, sexual orientation, nationality)."" (Node 5, ""shininess"")",,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/shiny.html,,GAP FILL (Claude)
+34,bullet list,"Form contradicts argument: ""this dissertation is a text-heavy, text-dominant project."" (Node 5, ""shininess"")",,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/shiny.html,,GAP FILL (Claude)
+35,subheading,Node 5: The Author’s Stated Tensions (cont.),,,,,,
+35,bullet list,"The text itself is not flexible: ""this text, in and of itself, isn’t flexible, isn’t fully disabled."" (Node 5, ""rehab"")",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/rehab.html,,GAP FILL (Claude)
+35,bullet list,"Anti-prescriptive by design: ""This beginning isn’t meant to be prescriptive... [not] a laundry list of dos and don’ts."" (Node 5, ""beginnings"")",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/index.html,,GAP FILL (Claude)
+35,bullet list,"UD is a means, not an end: ""There’s no such thing as a universally designed text."" (Node 5, ""beginnings""/""universal design"")",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/index.html,,GAP FILL (Claude)
+36,heading,Data/Evidence,,,,,,
+36,bullet list,Case study 1 (Node 2): scholarly + new-media literature on synaesthesia (esp. Gunther Kress) and neuroscientific synaesthesia literature.,,,,https://amytraylor.github.io/yergeau-disabling-composition/node2/index.html,,GAP FILL (Claude)
+36,bullet list,"Case study 2 (Node 3): two usability-centric journal articles, one from Technical Communication Quarterly and one from Computers and Composition, read via critical discourse analysis.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node3/cda/index.html,,GAP FILL (Claude)
+36,bullet list,"Case study 3 (Node 4): three autistic literacy narratives from the Digital Archive of Literacy Narratives (DALN): Paul Heilker, ""The Eli way"" (2009); Lennard Davis’s literacy narrative (2010); ""Literacy narrative of an autistic person"" (Anonymous, 2010). [Media Bibliography, contents.pdf]",,,,https://amytraylor.github.io/yergeau-disabling-composition/node4/pages/nd/daln.html,,GAP FILL (Claude)
+37,heading,Theoretical Frameworks,,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=16,,GAP FILL (Claude)
+37,bullet list heading,Borrowed frameworks:,,,,,,GAP FILL (Claude)
+37,bullet list,"Social model of disability (Linton, 1998): disability produced by social barriers; reclaiming the language of oppression.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_2.html,,GAP FILL (Claude)
+37,bullet list,"Crip theory / ""de-composition"" (McRuer): cripping composition; problematizing the ideal body; resisting compulsory able-bodiedness.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/design_4.html,,GAP FILL (Claude)
+37,bullet list,"Disability Theory & ""design apartheid"" (Siebers, 2008; Imrie, 1998): spaces inscribed with able-bodied values, extended to genre and print.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/design_3.html,,GAP FILL (Claude)
+37,bullet list,"Social semiotics & multimodality (Kress; New London Group): synaesthesia as ""transduction""; the call for a ""new theory of semiosis.""",,,,https://amytraylor.github.io/yergeau-disabling-composition/node2/pages/semiotics.html,,GAP FILL (Claude)
+38,subheading,Theoretical Frameworks (cont.),,,,,,
+38,bullet list,"Universal design (Center for Universal Design; Dunn & Dunn de Mers, 2002): equitable use + flexibility as process, not product.",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/design.html,,GAP FILL (Claude)
+38,bullet list,"Rhetoric & mental disability / ethos (Prendergast, 2001; Price, 2010; Brewer, 2010): the supposed arhetoricality of disabled/mad composers.",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/design_4.html,,GAP FILL (Claude)
+38,bullet list,"Critique of the rehabilitative / ""savior"" narrative (Palmeri, 2006).",large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/schol.html,,GAP FILL (Claude)
+39,subheading,Theoretical Frameworks (cont.),small,,,,,running header
+39,bullet list heading,Yergeau’s own contribution (original theory):,,,,,,GAP FILL (Claude)
+39,bullet list,"""Disabling composition"": disability as an active critical/design move, not a deficit.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_2.html,,GAP FILL (Claude)
+39,bullet list,"""Rhetoric of shininess"": inclusive-sounding but empty/exclusionary rhetoric that distracts, distorts, displaces.",,,,https://amytraylor.github.io/yergeau-disabling-composition/node2/pages/shiny.html,,GAP FILL (Claude)
+39,bullet list,(Re)disabling synaesthesia: reclaiming its pathological meaning rather than sanitizing it into a heuristic.,,,,https://amytraylor.github.io/yergeau-disabling-composition/node2/index.html,,GAP FILL (Claude)
+39,bullet list,Print-loving as pathology: inverting the targets of pathology (pathologize the normal; normalize the pathological).,,,,https://amytraylor.github.io/yergeau-disabling-composition/node1/entry_into_the_domain_of_symbols/introduction_5.html,,GAP FILL (Claude)
+40,heading,Bodies of Literature,,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=16,,GAP FILL (Claude)
+40,paragraph,"Full bibliography: contents.pdf, pp. 1–15.",,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=16,,GAP FILL (Claude)
+40,bullet list,"Disability studies / social model: Linton (1998), Garland-Thomson (2009), Siebers (2008), Imrie (1998).",,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=16,,GAP FILL (Claude)
+40,bullet list,Crip theory: McRuer.,,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=16,,GAP FILL (Claude)
+40,bullet list,"Composition & multimodality / social semiotics: New London Group, Kress, Dunn (print-loving pedagogies, linguistocentrism).",,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=16,,GAP FILL (Claude)
+40,bullet list,"Rhetoric & mental/cognitive disability: Prendergast (2001), Price (2010), Brewer (2010).",,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=16,,GAP FILL (Claude)
+40,bullet list,"Autism, rhetoric & neurodiversity / self-advocacy: incl. first-person autistic accounts (the gap this diss fills).",,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=16,,GAP FILL (Claude)
+40,bullet list,"Universal design & accessibility: Center for Universal Design, Dunn & Dunn de Mers (2002), Palmeri (2006), Zdenek (2009).",,,,https://amytraylor.github.io/yergeau-disabling-composition/contents.pdf#page=16,,GAP FILL (Claude)
+41,subheading,Limitations — My Review (reviewer positionality),,,,,,
+41,bullet list,"REVIEWER’S OWN NOTE: the version I read is a 2026 media-archaeology reconstruction, not the 2011 original, so any claim about the original’s form/accessibility is one step removed.",,,,,,DRAFT - confirm
+41,bullet list,"My own (reviewer positionality): I have personal bias because I am also autistic, have autistic children, struggle with transitions (text and time), and struggle with spoken/written language as a primary means of communication.",,,,,,your note
+42,heading,My Appraisal — Strengths,,,,,,
+42,bullet list,"Form enacts the argument: born-digital, nonlinear ""nodes,"" structure-as-argument.",large,,,,,DRAFT - confirm
+42,bullet list,Centers first-person autistic authority; fills the stated gap (autistic theorists of composing).,large,,,,,DRAFT - confirm
+42,bullet list,Unusually candid self-critique (shininess turned inward).,large,,,https://amytraylor.github.io/yergeau-disabling-composition/node5/pages/shiny.html,,DRAFT - confirm
+42,bullet list,"Rich theoretical synthesis across disability studies, crip theory, and multimodality.",large,,,,,DRAFT - confirm
