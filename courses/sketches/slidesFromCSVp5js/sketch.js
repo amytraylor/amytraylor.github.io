@@ -2,8 +2,8 @@
 // p5.slides (gflynn) + text_csv (mmsshh135)
 //
 // Step 1: upload your csv file and put its name here
-const CSV_FILE = "slides.csv";
-
+//const CSV_FILE = "slides.csv";
+const CSV_FILE = "Dissertation Presentation LLLS 650 Fall 2026 - slides (cleaned v3).csv";
 // Shape of the slides (width / height)
 const ASPECT = 16 / 9;
 
