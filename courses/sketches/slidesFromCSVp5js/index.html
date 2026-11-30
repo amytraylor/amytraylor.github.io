@@ -93,6 +93,10 @@
       cursor: pointer;
     }
     .controls button:hover { background: #1d4ed8; }
+    .controls button { min-width: 2.75rem; font-size: 1.1rem; line-height: 1; }
+    /* full screen: just the slide and its buttons, on black */
+    .canvas-area:fullscreen { padding: 1rem; width: 100vw; height: 100vh; }
+    .canvas-area:fullscreen #canvas-container { outline: none; }
     .panel-actions { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
     .panel-actions button {
       padding: 0.6rem 1rem;
@@ -150,8 +154,13 @@
       <!-- the words of the current slide, for screen readers -->
       <div id="slide-text" class="sr-only" aria-live="polite"></div>
       <div class="controls">
-        <button type="button" onclick="deck.previous()">&larr; Previous</button>
-        <button type="button" onclick="deck.next()">Next &rarr;</button>
+        <button type="button" onclick="deck.previous()" aria-label="Previous slide" title="Previous slide">&larr;</button>
+        <button type="button" onclick="deck.next()" aria-label="Next slide" title="Next slide">&rarr;</button>
+        <button type="button" id="fullscreen-toggle" aria-label="Full screen" title="Full screen (Esc to exit)">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5"/>
+          </svg>
+        </button>
       </div>
     </div>
     
@@ -170,6 +179,7 @@
         <li>Use the LEFT and RIGHT arrow keys to change slides</li>
         <li>Or click the right or left half of the slide</li>
         <li>Number keys jump to a slide</li>
+        <li>The button under the slide (or the F key) goes full screen; ESC exits</li>
       </ul>
       
       <details>
@@ -196,6 +206,24 @@
       toggle.textContent = open ? 'Hide info & save' : 'Show info & save';
       document.getElementById('layout').classList.toggle('panel-open', open);
       windowResized(); // the slide grows or shrinks to fit the new space
+    });
+
+    // FULL SCREEN: the slide area fills the screen; Esc (or the button) leaves it
+    const stage = document.querySelector('.canvas-area');
+    const fsButton = document.getElementById('fullscreen-toggle');
+    if (!stage.requestFullscreen || !document.fullscreenEnabled) {
+      fsButton.hidden = true; // e.g. iPhone Safari cannot do this
+    }
+    function toggleFullscreen() {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (stage.requestFullscreen) stage.requestFullscreen();
+    }
+    fsButton.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      const on = Boolean(document.fullscreenElement);
+      fsButton.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+      fsButton.title = on ? 'Exit full screen (Esc)' : 'Full screen (Esc to exit)';
+      windowResized(); // refit the slide to the new space
     });
 
     // SAVING

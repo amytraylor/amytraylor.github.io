@@ -82,6 +82,10 @@ function keyPressed() {
     deck.goTo(int(key));
   } else if (key === "0") {
     deck.goTo(deck.slides.length); // last slide
+  } else if (key === "f" || key === "F") {
+    toggleFullscreen(); // defined in index.html; Esc exits
+  } else if (keyCode === ESCAPE && document.fullscreenElement) {
+    document.exitFullscreen(); // browsers also do this on their own
   } else {
     return; // leave every other key to the page (scrolling, shortcuts...)
   }
