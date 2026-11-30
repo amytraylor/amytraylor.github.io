@@ -7,6 +7,12 @@
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
       <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/addons/p5.sound.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
+  <!-- jsPDF: used by "Save all slides (PDF)" -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <!-- Atkinson Hyperlegible: the slide font used by deck.accessibleStyle() -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.0/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.0/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.0/400-italic.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,10 +31,35 @@
     }
     .nav a { color: #999; text-decoration: none; font-size: 0.9rem; }
     .nav a:hover { color: #60a5fa; }
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .nav button {
+      padding: 0.35rem 0.75rem;
+      background: transparent;
+      color: #e5e5e5;
+      border: 1px solid #666;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .nav button:hover { border-color: #60a5fa; color: #60a5fa; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid #fbbf24;
+      outline-offset: 2px;
+    }
     .container {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
+      grid-template-columns: minmax(0, 1fr); /* side panel hidden */
       min-height: calc(100vh - 50px);
+    }
+    .container.panel-open { grid-template-columns: minmax(0, 1fr) 320px; }
+    /* read by screen readers, not shown on screen */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0; border: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
     .canvas-area {
       display: flex;
@@ -62,6 +93,20 @@
       cursor: pointer;
     }
     .controls button:hover { background: #1d4ed8; }
+    .panel-actions { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .panel-actions button {
+      padding: 0.6rem 1rem;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+    .panel-actions button:hover { background: #1d4ed8; }
+    .panel-actions button:disabled { background: #444; cursor: wait; }
+    #save-status { min-height: 1.4em; margin: 0; font-size: 0.85rem; }
     .info {
       padding: 1.5rem;
       border-left: 1px solid #333;
@@ -84,7 +129,7 @@
       border-radius: 4px;
     }
     @media (max-width: 900px) {
-      .container { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .container, .container.panel-open { grid-template-columns: minmax(0, 1fr); min-height: 0; }
       .canvas-area { padding: 1rem; }
       .info { border-left: none; border-top: 1px solid #333; }
     }
@@ -93,32 +138,45 @@
 <body>
   <nav class="nav">
     <a href="../">&larr; Back to Sketches</a>
-    <span>Dissertation Analysis</span>
+    <div class="nav-right">
+      <span>Speech to Text</span>
+      <button id="panel-toggle" type="button" aria-expanded="false" aria-controls="info-panel">Show info &amp; save</button>
+    </div>
   </nav>
 
-  <div class="container">
+  <div class="container" id="layout">
     <div class="canvas-area">
       <div id="canvas-container"></div>
+      <!-- the words of the current slide, for screen readers -->
+      <div id="slide-text" class="sr-only" aria-live="polite"></div>
       <div class="controls">
-        <button onclick="deck.saveImage('dissertationAnalysis')">Save Image</button>
+        <button type="button" onclick="deck.previous()">&larr; Previous</button>
+        <button type="button" onclick="deck.next()">Next &rarr;</button>
       </div>
     </div>
-
-    <div class="info">
+    
+    <aside class="info" id="info-panel" hidden>
       <h1>Dissertation Analysis</h1>
-      <p>Dissertation Analysis</p>
 
+      <div class="panel-actions">
+        <button id="save-image" type="button">Save this slide (PNG)</button>
+        <button id="save-pdf" type="button">Save all slides (PDF)</button>
+        <p id="save-status" role="status"></p>
+      </div>
+
+      <p>Dissertation Analysis</p>
+      
       <ul>
         <li>Use the LEFT and RIGHT arrow keys to change slides</li>
         <li>Or click the right or left half of the slide</li>
         <li>Number keys jump to a slide</li>
       </ul>
-
+      
       <details>
         <summary>View Code</summary>
         <pre id="code-display"></pre>
       </details>
-    </div>
+    </aside>
   </div>
   <script src="p5.slides.js"></script>
   <script src="flowField.js"></script>
@@ -126,6 +184,38 @@
   <script>
     fetch('sketch.js').then(r => r.text()).then(code => {
       document.getElementById('code-display').textContent = code;
+    });
+
+    // SIDE PANEL: hidden until the button in the top bar is pressed
+    const panel = document.getElementById('info-panel');
+    const toggle = document.getElementById('panel-toggle');
+    toggle.addEventListener('click', () => {
+      const open = panel.hidden; // about to open?
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Hide info & save' : 'Show info & save';
+      document.getElementById('layout').classList.toggle('panel-open', open);
+      windowResized(); // the slide grows or shrinks to fit the new space
+    });
+
+    // SAVING
+    const FILE_NAME = 'dissertationAnalysis';
+    const status = document.getElementById('save-status');
+    const pdfButton = document.getElementById('save-pdf');
+    document.getElementById('save-image').addEventListener('click', () => deck.saveImage(FILE_NAME));
+    pdfButton.addEventListener('click', async () => {
+      pdfButton.disabled = true;
+      status.textContent = 'Making the PDF...';
+      let ok = false;
+      try {
+        ok = await deck.savePDF(FILE_NAME, (n, total) => {
+          status.textContent = 'Making the PDF: slide ' + n + ' of ' + total;
+        });
+      } catch (err) {
+        console.error(err);
+      }
+      status.textContent = ok ? 'PDF saved.' : 'The PDF could not be made.';
+      pdfButton.disabled = false;
     });
   </script>
 </body>

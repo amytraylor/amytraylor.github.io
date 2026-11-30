@@ -30,7 +30,17 @@ p5.SlideDeck = function () {
   this.marginFraction = 24; // margin = width / marginFraction
   this.defaultBackground = "black";
   this.textColor = "white"; // set per slide to contrast with the background
-  this.showSlideNumber = true;
+  this.showSlideNumber = true; // "3 / 12" in the bottom right corner
+  this.textColors = { onDark: "white", onLight: "black" };
+  this.subheadingItalic = true;
+  this.subheadingAlpha = 160; // 0-255, how strong subheadings are next to headings
+
+  // ACCESSIBILITY
+  // id of a page element that gets a plain-text copy of the current slide,
+  // so screen readers can read what is drawn on the canvas
+  this.textMirror = null;
+  // viewers who ask their device for reduced motion get no animated sketches
+  this.respectReducedMotion = true;
 
   // id of the page element that holds the canvas. Leave as null when the
   // deck fills the whole window; set it when the deck is embedded in a page,
@@ -54,7 +64,46 @@ p5.SlideDeck = function () {
   this.layouts = {}; // cache of measured slides
   this.needsSketch = true;
   this.backgroundHex = "#000000";
+  this.mirrored = -1;
+  this.exporting = false;
 };
+
+// One call that swaps the look for more readable choices. Each line can
+// also be set on its own in sketch.js.
+p5.SlideDeck.prototype.accessibleStyle = function () {
+  // Atkinson Hyperlegible: letterforms drawn to be told apart (I l 1, O 0)
+  const family = "Atkinson Hyperlegible";
+  const fallback = "Verdana, Tahoma, Arial, sans-serif";
+  this.font = '"' + family + '", ' + fallback;
+  if (document.fonts && document.fonts.load) {
+    // measure again once the web font has arrived
+    Promise.all([
+      document.fonts.load('400 20px "' + family + '"'),
+      document.fonts.load('700 20px "' + family + '"'),
+    ]).then(() => { this.layouts = {}; }, () => {});
+  }
+  // off-white on near-black (and the reverse) instead of pure white on
+  // pure black: still far above contrast requirements, with less glare
+  this.textColors = { onDark: "#f5f2ea", onLight: "#1c1c1c" };
+  this.defaultBackground = "#1c1c1c";
+  // italics are harder to read; keep subheadings upright and stronger
+  this.subheadingItalic = false;
+  this.subheadingAlpha = 215;
+  // roomier lines, and a higher floor for shrunken text
+  this.lineSpacing.bullet = 1.4;
+  this.lineSpacing.paragraph = 1.5;
+  this.minTextSize = 14;
+};
+
+// WCAG relative luminance and contrast ratio of two p5 colours
+function luminanceOf(c) {
+  const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(red(c)) + 0.7152 * f(green(c)) + 0.0722 * f(blue(c));
+}
+function contrastRatio(a, b) {
+  const la = luminanceOf(a), lb = luminanceOf(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
 
 // the element that gets the slide background and holds the sketches
 p5.SlideDeck.prototype.stage = function () {
@@ -135,7 +184,11 @@ p5.SlideDeck.prototype.addSketch = function (name, sketchFunction) {
 // MEASURING: fit the text of one slide into the drawing area
 // ---------------------------------------------------------------------------
 
-const BLOCK_STYLE = { heading: "bold", subheading: "italic", bullet: "normal", paragraph: "normal" };
+p5.SlideDeck.prototype.styleOf = function (type) {
+  if (type === "heading") return "bold";
+  if (type === "subheading" && this.subheadingItalic) return "italic";
+  return "normal";
+};
 
 p5.SlideDeck.prototype.drawingArea = function () {
   const m = width / this.marginFraction;
@@ -192,6 +245,10 @@ p5.SlideDeck.prototype.measure = function (slide) {
   const area = this.drawingArea();
   textFont(this.font);
 
+  // the floor for shrunken text; lower on very small canvases (phones) so a
+  // full slide can still fit rather than run off the bottom
+  const floor = Math.min(this.minTextSize, height * 0.035);
+
   let scale = 1; // shared by every block on the slide
   let placed, total;
 
@@ -202,9 +259,9 @@ p5.SlideDeck.prototype.measure = function (slide) {
     for (let i = 0; i < slide.blocks.length; i++) {
       const block = slide.blocks[i];
       const prev = slide.blocks[i - 1];
-      textStyle(BLOCK_STYLE[block.type]);
+      textStyle(this.styleOf(block.type));
 
-      let size = Math.max(this.minTextSize, this.baseSize(block, area) * scale);
+      let size = Math.max(floor, this.baseSize(block, area) * scale);
       const isHead = block.type === "heading" || block.type === "subheading";
       const indent = block.type === "bullet" ? size * 1.1 : 0;
 
@@ -214,7 +271,7 @@ p5.SlideDeck.prototype.measure = function (slide) {
         textSize(size);
         const longest = Math.max(...block.text.split("\n").map((l) => textWidth(l)));
         if (longest > area.w) {
-          size = Math.max(this.minTextSize, size * Math.max(0.6, area.w / longest));
+          size = Math.max(floor, size * Math.max(0.6, area.w / longest));
         }
       }
 
@@ -270,12 +327,13 @@ p5.SlideDeck.prototype.play = function () {
 
   // complementary colours for background and text
   const bg = color(slide.background || this.defaultBackground);
-  const luminance = 0.299 * red(bg) + 0.587 * green(bg) + 0.114 * blue(bg);
-  this.textColor = luminance > 140 ? "black" : "white";
+  const light = this.textColors.onDark, dark = this.textColors.onLight;
+  this.textColor = contrastRatio(bg, color(light)) >= contrastRatio(bg, color(dark)) ? light : dark;
   this.backgroundHex = bg.toString("#rrggbb");
   this.stage().style.background = this.backgroundHex;
 
   if (this.needsSketch) this.startSketch(slide);
+  if (this.mirrored !== this.current && !this.exporting) this.updateTextMirror(slide);
 
   if (!(this.current in this.layouts)) {
     this.layouts[this.current] = this.measure(slide);
@@ -286,9 +344,9 @@ p5.SlideDeck.prototype.play = function () {
   textAlign(LEFT, TOP);
   for (const p of layout.placed) {
     const c = color(this.textColor);
-    if (p.block.type === "subheading") c.setAlpha(160);
+    if (p.block.type === "subheading") c.setAlpha(this.subheadingAlpha);
     fill(c);
-    textStyle(BLOCK_STYLE[p.block.type]);
+    textStyle(this.styleOf(p.block.type));
     textSize(p.size);
 
     const pad = (p.leading - p.size) / 2;
@@ -302,12 +360,12 @@ p5.SlideDeck.prototype.play = function () {
 
   if (this.showSlideNumber) {
     const c = color(this.textColor);
-    c.setAlpha(110);
+    c.setAlpha(200);
     fill(c);
     textStyle(NORMAL);
     textAlign(RIGHT, BOTTOM);
-    textSize(Math.max(10, area.margin * 0.3));
-    text(this.current + 1 + " / " + this.slides.length, width - area.margin * 0.4, height - area.margin * 0.3);
+    textSize(Math.max(12, area.margin * 0.38));
+    text(this.current + 1 + " / " + this.slides.length, width - area.margin * 0.4, height - area.margin * 0.25);
   }
 };
 
@@ -316,6 +374,8 @@ p5.SlideDeck.prototype.startSketch = function (slide) {
   this.active = null;
   this.needsSketch = false;
   if (!slide.sketch) return;
+  if (this.respectReducedMotion && window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!(slide.sketch in this.sketches)) {
     console.warn('No sketch called "' + slide.sketch + '" has been added to the deck.');
     return;
@@ -324,9 +384,38 @@ p5.SlideDeck.prototype.startSketch = function (slide) {
   this.active = new p5(this.sketches[slide.sketch], document.getElementById(parent) ? parent : undefined);
 };
 
-// save the slide as a png: background + sketch + text flattened together
+// a plain-text copy of the slide for screen readers
+p5.SlideDeck.prototype.updateTextMirror = function (slide) {
+  this.mirrored = this.current;
+  const el = this.textMirror && document.getElementById(this.textMirror);
+  if (!el) return;
+  el.textContent = "";
+  const add = (parent, tag, words) => {
+    const node = document.createElement(tag);
+    node.textContent = words;
+    parent.appendChild(node);
+    return node;
+  };
+  add(el, "p", "Slide " + (this.current + 1) + " of " + this.slides.length);
+  let list = null;
+  for (const block of slide.blocks) {
+    if (block.type === "bullet") {
+      list = list || add(el, "ul", "");
+      add(list, "li", block.text);
+      continue;
+    }
+    list = null;
+    add(el, block.type === "heading" ? "h2" : block.type === "subheading" ? "h3" : "p", block.text);
+  }
+};
+
+// ---------------------------------------------------------------------------
+// SAVING
+// ---------------------------------------------------------------------------
+
+// background + sketch + text flattened onto one canvas
 // (saveCanvas() alone would save the text on a transparent background)
-p5.SlideDeck.prototype.saveImage = function (name) {
+p5.SlideDeck.prototype.flatten = function () {
   const main = drawingContext.canvas;
   const out = document.createElement("canvas");
   out.width = main.width;
@@ -338,10 +427,92 @@ p5.SlideDeck.prototype.saveImage = function (name) {
     ctx.drawImage(this.active.canvas, 0, 0, out.width, out.height);
   }
   ctx.drawImage(main, 0, 0);
+  return out;
+};
+
+// save the current slide as a png
+p5.SlideDeck.prototype.saveImage = function (name) {
+  if (this.slides.length === 0) return;
   const link = document.createElement("a");
   link.download = (name || "slide") + "-" + (this.current + 1) + ".png";
-  link.href = out.toDataURL("image/png");
+  link.href = this.flatten().toDataURL("image/png");
   link.click();
+};
+
+// save every slide into one pdf, one slide per page (needs the jsPDF library).
+// Each slide is redrawn at 1920 pixels wide so the pdf looks the same whatever
+// screen it was saved from. The words are also written invisibly over the
+// picture, so the pdf can be searched, copied from and read aloud.
+// onProgress(slideNumber, total) is optional.
+p5.SlideDeck.prototype.savePDF = async function (name, onProgress) {
+  if (this.exporting || this.slides.length === 0) return false;
+  const jsPDF = window.jspdf && window.jspdf.jsPDF;
+  if (!jsPDF) {
+    console.error("savePDF needs jsPDF: add its script tag to index.html");
+    return false;
+  }
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const main = drawingContext.canvas;
+  const keep = { w: width, h: height, density: pixelDensity(), slide: this.current };
+  const W = 1920, H = Math.round((1920 * height) / width);
+  const shrinkOnScreen = (canvas) => {
+    canvas.style.width = keep.w + "px";
+    canvas.style.height = keep.h + "px";
+  };
+
+  this.exporting = true;
+  noLoop();
+  try {
+    pixelDensity(1);
+    resizeCanvas(W, H);
+    shrinkOnScreen(main); // big canvas, same size on the page
+    this.layouts = {};
+
+    // pdf page: 13.33in wide, like a widescreen slide
+    const k = 960 / W;
+    const page = [W * k, H * k];
+    const orientation = W >= H ? "landscape" : "portrait";
+    const pdf = new jsPDF({ orientation: orientation, unit: "pt", format: page, compress: true });
+
+    for (let i = 0; i < this.slides.length; i++) {
+      this.current = i;
+      this.needsSketch = true;
+      this.play();
+      if (this.active) {
+        // let an animated background draw for a moment before the snapshot
+        await wait(50);
+        if (this.active.canvas) shrinkOnScreen(this.active.canvas);
+        await wait(1500);
+      } else {
+        await wait(0);
+      }
+
+      if (i > 0) pdf.addPage(page, orientation);
+      pdf.addImage(this.flatten().toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, page[0], page[1]);
+
+      const layout = this.layouts[i];
+      for (const p of layout.placed) {
+        pdf.setFont("helvetica", this.styleOf(p.block.type));
+        pdf.setFontSize(p.size * k);
+        let y = layout.top + p.y + (p.leading - p.size) / 2;
+        for (const line of p.lines) {
+          pdf.text(line, (layout.area.x + p.indent) * k, y * k, { baseline: "top", renderingMode: "invisible" });
+          y += p.leading;
+        }
+      }
+      if (onProgress) onProgress(i + 1, this.slides.length);
+    }
+    pdf.save((name || "slides") + ".pdf");
+  } finally {
+    // put the canvas back the way the viewer had it
+    pixelDensity(keep.density);
+    resizeCanvas(keep.w, keep.h);
+    this.current = keep.slide;
+    this.resized();
+    this.exporting = false;
+    loop();
+  }
+  return true;
 };
 
 // ---------------------------------------------------------------------------
@@ -351,7 +522,7 @@ p5.SlideDeck.prototype.saveImage = function (name) {
 p5.SlideDeck.prototype.goTo = function (slideNumber) {
   // slideNumber counts from 1, in presentation order
   const i = slideNumber - 1;
-  if (i < 0 || i >= this.slides.length || i === this.current) return;
+  if (this.exporting || i < 0 || i >= this.slides.length || i === this.current) return;
   this.current = i;
   this.needsSketch = true;
 };

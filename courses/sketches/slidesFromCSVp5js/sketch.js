@@ -3,6 +3,7 @@
 //
 // Step 1: upload your csv file and put its name here
 const CSV_FILE = "slides.csv";
+
 // Shape of the slides (width / height)
 const ASPECT = 16 / 9;
 
@@ -36,10 +37,19 @@ function setup() {
   let canvas = createCanvas(size.w, size.h);
   canvas.parent("canvas-container");
   canvas.id("slideCanvas");
+  canvas.elt.setAttribute("aria-hidden", "true"); // screen readers use #slide-text instead
+
   deck = new p5.SlideDeck();
   deck.container = "canvas-container"; // keep backgrounds + sketches inside the page element
+  deck.textMirror = "slide-text"; // plain-text copy of each slide for screen readers
+
+  // More readable font, softer colours, no italics, roomier lines.
+  // Delete this line to go back to Helvetica, pure black/white and italic subheadings.
+  deck.accessibleStyle();
+
   // Optional settings (these are the defaults)
   // deck.font = "Georgia";
+  // deck.showSlideNumber = false;      // page number in the bottom right corner
   // deck.marginFraction = 24;          // margin = canvas width / 24
   // deck.defaultSizes.heading = 0.13;  // fraction of canvas height
   // deck.defaultBackground = "black";
@@ -62,28 +72,33 @@ function draw() {
 }
 
 // NAVIGATION
-// arrows / space / click to step, number keys to jump, F for fullscreen
+// arrows to step, number keys to jump, click the right / left half of the slide
 function keyPressed() {
-  if (keyCode === RIGHT_ARROW || keyCode === DOWN_ARROW || key === " ") {
+  if (keyCode === RIGHT_ARROW) {
     deck.next();
-  } else if (keyCode === LEFT_ARROW || keyCode === UP_ARROW) {
+  } else if (keyCode === LEFT_ARROW) {
     deck.previous();
   } else if (key >= "1" && key <= "9") {
     deck.goTo(int(key));
   } else if (key === "0") {
     deck.goTo(deck.slides.length); // last slide
-  } else if (key === "f" || key === "F") {
-    fullscreen(!fullscreen());
+  } else {
+    return; // leave every other key to the page (scrolling, shortcuts...)
   }
   return false;
 }
 
 function mousePressed() {
+  if (deck.exporting) return;
+  // only clicks on the slide itself, not on the buttons or the side panel
+  if (mouseX < 0 || mouseX > width || mouseY < 0 || mouseY > height) return;
   if (mouseX > width / 2) deck.next();
   else deck.previous();
 }
 
 function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
+  if (deck.exporting) return; // the pdf export puts the size back itself
+  const size = slideSize();
+  resizeCanvas(size.w, size.h);
   deck.resized();
 }
